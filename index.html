@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>密室行业职业画像深度分析 | Investment Research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-light: #1E3A5F;
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --teal: #00B4D8;
+    --teal-light: #48CAE4;
+    --slate: #8892B0;
+    --slate-light: #A8B2D8;
+    --white: #E6F1FF;
+    --white-dim: #CCD6F6;
+    --bg: #0A1628;
+    --card-bg: #112240;
+    --card-border: rgba(100, 255, 218, 0.1);
+    --accent: #64FFDA;
+    --accent2: #F6C90E;
+    --accent3: #FF6B6B;
+    --crowd-a: #64FFDA;
+    --crowd-b: #F6C90E;
+    --crowd-c: #FF6B6B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ── 顶部封面 ── */
+  .cover {
+    background: linear-gradient(160deg, #0A1628 0%, #0D2137 40%, #071020 100%);
+    border-bottom: 1px solid rgba(100,255,218,0.15);
+    padding: 40px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(100,255,218,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute; bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(246,201,14,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); border: 1px solid rgba(100,255,218,0.4);
+    padding: 3px 10px; border-radius: 2px; margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+    color: var(--white); line-height: 1.2; margin-bottom: 8px;
+  }
+  .cover-title span { color: var(--accent); }
+  .cover-subtitle {
+    font-size: 13px; color: var(--slate-light);
+    margin-bottom: 28px; max-width: 560px;
+  }
+  .cover-meta {
+    display: flex; gap: 32px; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+  }
+  .meta-item { }
+  .meta-label { font-size: 10px; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .meta-value { font-size: 13px; font-weight: 600; color: var(--white-dim); }
+  .meta-sep { width: 1px; height: 32px; background: rgba(255,255,255,0.1); }
+
+  /* ── 主容器 ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 36px 40px 64px; }
+
+  /* ── 章节标题 ── */
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .section-line { flex: 1; height: 1px; background: rgba(100,255,218,0.12); }
+  .section-title {
+    font-size: 18px; font-weight: 700; color: var(--white);
+    margin-bottom: 6px; letter-spacing: -0.3px;
+  }
+  .section-desc { font-size: 12px; color: var(--slate); margin-bottom: 28px; }
+
+  /* ── 卡片 ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 24px 28px;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--slate); text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title::before {
+    content: ''; display: block; width: 3px; height: 14px;
+    background: var(--accent); border-radius: 2px;
+  }
+
+  /* ── KPI 指标行 ── */
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 20px 22px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .kpi-card.crowd-a { border-top: 3px solid var(--crowd-a); }
+  .kpi-card.crowd-b { border-top: 3px solid var(--crowd-b); }
+  .kpi-card.crowd-c { border-top: 3px solid var(--crowd-c); }
+  .kpi-crowd { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .kpi-crowd.crowd-a { color: var(--crowd-a); }
+  .kpi-crowd.crowd-b { color: var(--crowd-b); }
+  .kpi-crowd.crowd-c { color: var(--crowd-c); }
+  .kpi-occ { font-size: 22px; font-weight: 800; margin-bottom: 3px; }
+  .kpi-occ span { font-size: 12px; font-weight: 400; color: var(--slate); }
+  .kpi-sub { font-size: 11px; color: var(--slate-light); margin-bottom: 10px; }
+  .kpi-industry { font-size: 10px; color: var(--slate); padding: 4px 8px; background: rgba(255,255,255,0.04); border-radius: 3px; display: inline-block; }
+  .kpi-industry strong { color: var(--white-dim); font-weight: 600; }
+
+  /* ── 职业身份对比横向条形图 ── */
+  .occ-compare { margin-bottom: 32px; }
+  .occ-row { display: grid; grid-template-columns: 100px 1fr 1fr 1fr; gap: 0; align-items: center; margin-bottom: 10px; }
+  .occ-row.header { margin-bottom: 16px; }
+  .occ-row.header .occ-label { font-size: 10px; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; }
+  .occ-row.header .occ-crowd { font-size: 10px; font-weight: 600; text-align: center; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .occ-row.header .occ-crowd.a { color: var(--crowd-a); }
+  .occ-row.header .occ-crowd.b { color: var(--crowd-b); }
+  .occ-row.header .occ-crowd.c { color: var(--crowd-c); }
+  .occ-label { font-size: 12px; font-weight: 500; color: var(--white-dim); padding-right: 12px; }
+  .occ-cell { padding: 0 8px; }
+  .occ-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .occ-bar { height: 20px; border-radius: 2px; transition: width 0.4s; position: relative; display: flex; align-items: center; padding: 0 6px; }
+  .occ-bar span { font-size: 11px; font-weight: 700; color: rgba(0,0,0,0.85); white-space: nowrap; }
+  .occ-bar.a { background: var(--crowd-a); }
+  .occ-bar.b { background: var(--crowd-b); }
+  .occ-bar.c { background: var(--crowd-c); }
+  .occ-bar.a-dim { background: rgba(100,255,218,0.25); }
+  .occ-bar.b-dim { background: rgba(246,201,14,0.25); }
+  .occ-bar.c-dim { background: rgba(255,107,107,0.25); }
+  .occ-delta { font-size: 10px; color: var(--slate); margin-left: 4px; }
+
+  /* ── 行业分布图 ── */
+  .industry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+  .industry-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 20px 20px;
+  }
+  .industry-crowd-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+  .industry-crowd-tag::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; }
+  .industry-crowd-tag.a::before { background: var(--crowd-a); }
+  .industry-crowd-tag.b::before { background: var(--crowd-b); }
+  .industry-crowd-tag.c::before { background: var(--crowd-c); }
+  .industry-crowd-tag.a { color: var(--crowd-a); }
+  .industry-crowd-tag.b { color: var(--crowd-b); }
+  .industry-crowd-tag.c { color: var(--crowd-c); }
+  .industry-item { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .industry-item:last-child { margin-bottom: 0; }
+  .industry-rank { font-size: 10px; font-weight: 700; color: var(--slate); width: 14px; text-align: right; flex-shrink: 0; }
+  .industry-name { font-size: 11px; color: var(--white-dim); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .industry-bar-bg { flex: 0 0 80px; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .industry-bar-fill { height: 100%; border-radius: 3px; }
+  .industry-pct { font-size: 11px; font-weight: 600; width: 38px; text-align: right; flex-shrink: 0; }
+  .industry-pct.a { color: var(--crowd-a); }
+  .industry-pct.b { color: var(--crowd-b); }
+  .industry-pct.c { color: var(--crowd-c); }
+  .industry-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 2px; flex-shrink: 0; }
+  .industry-badge.top { background: rgba(100,255,218,0.12); color: var(--accent); }
+  .industry-badge.rise { background: rgba(246,201,14,0.12); color: var(--accent2); }
+
+  /* ── 职业漏斗/流转图 ── */
+  .funnel-section { margin-bottom: 32px; }
+  .funnel-wrap { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; gap: 0; align-items: start; }
+  .funnel-col { }
+  .funnel-arrow { display: flex; align-items: center; justify-content: center; padding-top: 60px; }
+  .funnel-arrow svg { opacity: 0.4; }
+  .funnel-head { text-align: center; margin-bottom: 16px; }
+  .funnel-crowd-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .funnel-crowd-label.a { color: var(--crowd-a); }
+  .funnel-crowd-label.b { color: var(--crowd-b); }
+  .funnel-crowd-label.c { color: var(--crowd-c); }
+  .funnel-uv { font-size: 11px; color: var(--slate); }
+  .funnel-bar-group { display: flex; flex-direction: column; gap: 6px; }
+  .funnel-bar-item { }
+  .funnel-bar-label { font-size: 10px; color: var(--slate-light); margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .funnel-bar-label span { font-weight: 600; }
+  .funnel-bar-outer { height: 24px; background: rgba(255,255,255,0.04); border-radius: 3px; overflow: hidden; position: relative; }
+  .funnel-bar-inner { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
+  .funnel-bar-inner span { font-size: 11px; font-weight: 700; color: rgba(0,0,0,0.8); }
+
+  /* ── 交叉矩阵热力图 ── */
+  .matrix-section { margin-bottom: 32px; }
+  .matrix-wrap { overflow-x: auto; }
+  .matrix-table { width: 100%; border-collapse: collapse; }
+  .matrix-table th {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+    color: var(--slate); text-transform: uppercase;
+    padding: 8px 12px; text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .matrix-table th.row-head { text-align: left; min-width: 80px; }
+  .matrix-table td {
+    padding: 10px 12px; text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px;
+  }
+  .matrix-table td.row-label { text-align: left; font-size: 12px; color: var(--white-dim); font-weight: 500; }
+  .cell-heat {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 54px; height: 28px; border-radius: 3px;
+    font-size: 12px; font-weight: 700;
+  }
+
+  /* ── 关键洞察卡片 ── */
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .insight-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 20px 22px;
+    position: relative;
+  }
+  .insight-card.highlight { border-color: rgba(100,255,218,0.2); }
+  .insight-icon { font-size: 20px; margin-bottom: 10px; }
+  .insight-head { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .insight-body { font-size: 12px; color: var(--slate-light); line-height: 1.7; }
+  .insight-body strong { color: var(--accent); font-weight: 600; }
+  .insight-body em { color: var(--accent2); font-style: normal; font-weight: 600; }
+  .insight-body u { color: var(--accent3); text-decoration: none; font-weight: 600; }
+
+  /* ── 结论框 ── */
+  .conclusion-box {
+    background: linear-gradient(135deg, rgba(100,255,218,0.05) 0%, rgba(246,201,14,0.03) 100%);
+    border: 1px solid rgba(100,255,218,0.18);
+    border-radius: 8px; padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .conclusion-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .conclusion-title::before { content: '●'; font-size: 8px; }
+  .conclusion-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .conclusion-list li { font-size: 12px; color: var(--white-dim); line-height: 1.7; display: flex; gap: 10px; }
+  .conclusion-list li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── 页脚 ── */
+  .footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; color: var(--slate);
+  }
+  .footer strong { color: var(--slate-light); }
+
+  /* ── 分隔线 ── */
+  .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="cover-tag">Industry Deep Dive · Escape Room</div>
+  <div class="cover-title">密室行业<span>职业维度</span>深度画像</div>
+  <div class="cover-subtitle">基于近90天新用户、泛消费用户、复购老客三类人群的职业身份与从业行业交叉分析，揭示消费分层背后的职业驱动逻辑</div>
+  <div class="cover-meta">
+    <div class="meta-item">
+      <div class="meta-label">数据日期</div>
+      <div class="meta-value">2026 · May</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">分析人群</div>
+      <div class="meta-value">3 Cohorts · 3.61M UV</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">职业标签</div>
+      <div class="meta-value">Label #27179 · #27890</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">数据平台</div>
+      <div class="meta-value">UA Persona · 全景空间</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ① KPI 速览 -->
+  <div class="section-label">
+    <span class="section-num">01 · Executive Summary</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title">三类人群职业概况</div>
+  <div class="section-desc">职业身份覆盖率 100%，从业行业覆盖率约 61–65%，以白领人群为主要分析对象</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card crowd-a">
+      <div class="kpi-crowd crowd-a">新用户 · New Cohort</div>
+      <div class="kpi-occ" style="color:var(--crowd-a)">81.6% <span>白领+学生</span></div>
+      <div class="kpi-sub">白领 46.7% ＋ 学生 34.9%</div>
+      <div class="kpi-industry">首要行业：<strong>教育培训 24.7%</strong></div>
+    </div>
+    <div class="kpi-card crowd-b">
+      <div class="kpi-crowd crowd-b">消费用户 · Consumer Cohort</div>
+      <div class="kpi-occ" style="color:var(--crowd-b)">64.6% <span>白领+学生</span></div>
+      <div class="kpi-sub">白领 36.8% ＋ 学生 27.8%</div>
+      <div class="kpi-industry">首要行业：<strong>教育培训 23.0%</strong></div>
+    </div>
+    <div class="kpi-card crowd-c">
+      <div class="kpi-crowd crowd-c">老客户 · Loyal Cohort</div>
+      <div class="kpi-occ" style="color:var(--crowd-c)">66.9% <span>白领+学生</span></div>
+      <div class="kpi-sub">白领 40.5% ＋ 学生 26.4%</div>
+      <div class="kpi-industry">首要行业：<strong>教育培训 24.1%</strong></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ② 职业身份对比 -->
+  <div class="section-label">
+    <span class="section-num">02 · Occupational Identity</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title">职业身份四象限对比</div>
+  <div class="section-desc">白领 / 学生 / 蓝领 / 自由职业 — 随消费频次增加，职业结构呈现显著"多元化漂移"</div>
+
+  <div class="card" style="margin-bottom:28px">
+    <div class="card-title">Occupational Identity Distribution — Side-by-Side Comparison</div>
+    <div class="occ-compare">
+      <div class="occ-row header">
+        <div class="occ-label">职业类别</div>
+        <div class="occ-crowd a">● 新用户</div>
+        <div class="occ-crowd b">● 消费用户</div>
+        <div class="occ-crowd c">● 老客户</div>
+      </div>
+
+      <!-- 白领 -->
+      <div class="occ-row">
+        <div class="occ-label">白领</div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar a" style="width:calc(46.7% * 1.8)"><span>46.7%</span></div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar b" style="width:calc(36.8% * 1.8)"><span>36.8%</span></div>
+            <div class="occ-delta">▼9.9pp</div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar c" style="width:calc(40.5% * 1.8)"><span>40.5%</span></div>
+            <div class="occ-delta">▲3.7pp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 学生 -->
+      <div class="occ-row">
+        <div class="occ-label">学生</div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar a" style="width:calc(34.9% * 1.8)"><span>34.9%</span></div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar b" style="width:calc(27.8% * 1.8)"><span>27.8%</span></div>
+            <div class="occ-delta">▼7.1pp</div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar c" style="width:calc(26.4% * 1.8)"><span>26.4%</span></div>
+            <div class="occ-delta">▼1.4pp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 蓝领 -->
+      <div class="occ-row">
+        <div class="occ-label">蓝领</div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar a-dim" style="width:calc(14.8% * 1.8); min-width:60px">
+              <span style="color:var(--crowd-a);font-weight:700;font-size:11px;">14.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar b-dim" style="width:calc(26.5% * 1.8); min-width:60px">
+              <span style="color:var(--crowd-b);font-weight:700;font-size:11px;">26.5%</span>
+            </div>
+            <div class="occ-delta" style="color:var(--accent2)">▲11.7pp ★</div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar c-dim" style="width:calc(24.8% * 1.8); min-width:60px">
+              <span style="color:var(--crowd-c);font-weight:700;font-size:11px;">24.8%</span>
+            </div>
+            <div class="occ-delta" style="color:var(--accent2)">▲10.0pp ★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 自由职业 -->
+      <div class="occ-row">
+        <div class="occ-label">自由职业</div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar a-dim" style="width:calc(3.5% * 1.8 + 30px); min-width:50px">
+              <span style="color:var(--crowd-a);font-weight:700;font-size:11px;">3.5%</span>
+            </div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar b-dim" style="width:calc(9.0% * 1.8 + 30px); min-width:50px">
+              <span style="color:var(--crowd-b);font-weight:700;font-size:11px;">9.0%</span>
+            </div>
+            <div class="occ-delta" style="color:var(--accent2)">▲5.5pp</div>
+          </div>
+        </div>
+        <div class="occ-cell">
+          <div class="occ-bar-wrap">
+            <div class="occ-bar c-dim" style="width:calc(8.2% * 1.8 + 30px); min-width:50px">
+              <span style="color:var(--crowd-c);font-weight:700;font-size:11px;">8.2%</span>
+            </div>
+            <div class="occ-delta" style="color:var(--accent2)">▲4.7pp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小注 -->
+    <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06); display:flex; gap:24px;">
+      <div style="font-size:10px;color:var(--slate);">★ pp = percentage points vs. 新用户基准</div>
+      <div style="font-size:10px;color:var(--accent2);">▲ 蓝领与自由职业随复购频次显著扩张，印证密室消费"破圈"趋势</div>
+    </div>
+  </div>
+
+  <!-- 职业身份气泡矩阵 -->
+  <div class="card" style="margin-bottom:28px">
+    <div class="card-title">Occupational Shift Matrix — 职业结构漂移热力矩阵</div>
+    <div class="matrix-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th class="row-head">职业 \ 人群</th>
+            <th>新用户<br><span style="font-size:9px;font-weight:400;color:var(--slate)">Base</span></th>
+            <th>消费用户<br><span style="font-size:9px;font-weight:400;color:var(--slate)">Δ vs New</span></th>
+            <th>老客户<br><span style="font-size:9px;font-weight:400;color:var(--slate)">Δ vs New</span></th>
+            <th>趋势信号</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body">
+          <tr>
+            <td class="row-label">白领</td>
+            <td><div class="cell-heat" style="background:rgba(100,255,218,0.35);color:#0A1628">46.7%</div></td>
+            <td><div class="cell-heat" style="background:rgba(246,201,14,0.18);color:var(--accent2)">▼ 9.9pp</div></td>
+            <td><div class="cell-heat" style="background:rgba(255,107,107,0.15);color:var(--accent3)">▼ 6.2pp</div></td>
+            <td style="font-size:11px;color:var(--slate-light)">首单拉新最强，复购稀释</td>
+          </tr>
+          <tr>
+            <td class="row-label">学生</td>
+            <td><div class="cell-heat" style="background:rgba(100,255,218,0.3);color:#0A1628">34.9%</div></td>
+            <td><div class="cell-heat" style="background:rgba(246,201,14,0.18);color:var(--accent2)">▼ 7.1pp</div></td>
+            <td><div class="cell-heat" style="background:rgba(255,107,107,0.12);color:var(--accent3)">▼ 8.5pp</div></td>
+            <td style="font-size:11px;color:var(--slate-light)">冲动消费高，留存偏低</td>
+          </tr>
+          <tr>
+            <td class="row-label">蓝领</td>
+            <td><div class="cell-heat" style="background:rgba(255,255,255,0.08);color:var(--slate-light)">14.8%</div></td>
+            <td><div class="cell-heat" style="background:rgba(100,255,218,0.35);color:#0A1628">▲11.7pp</div></td>
+            <td><div class="cell-heat" style="background:rgba(100,255,218,0.28);color:#0A1628">▲10.0pp</div></td>
+            <td style="font-size:11px;color:var(--accent)">★ 复购最强扩张群体</td>
+          </tr>
+          <tr>
+            <td class="row-label">自由职业</td>
+            <td><div class="cell-heat" style="background:rgba(255,255,255,0.06);color:var(--slate)">3.5%</div></td>
+            <td><div class="cell-heat" style="background:rgba(246,201,14,0.22);color:var(--accent2)">▲ 5.5pp</div></td>
+            <td><div class="cell-heat" style="background:rgba(246,201,14,0.18);color:var(--accent2)">▲ 4.7pp</div></td>
+            <td style="font-size:11px;color:var(--accent2)">高消费力复购潜力群</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ③ 从业行业分布 -->
+  <div class="section-label">
+    <span class="section-num">03 · Industry Distribution</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title">从业行业分布 Top 10 对比</div>
+  <div class="section-desc">覆盖率 61–65%，以白领/蓝领群体为主；教育培训行业跨三类人群持续领跑</div>
+
+  <div class="industry-grid">
+    <!-- 新用户 -->
+    <div class="industry-card">
+      <div class="industry-crowd-tag a">新用户 · New Cohort</div>
+      <div id="ind-a"></div>
+    </div>
+    <!-- 消费用户 -->
+    <div class="industry-card">
+      <div class="industry-crowd-tag b">消费用户 · Consumer</div>
+      <div id="ind-b"></div>
+    </div>
+    <!-- 老客户 -->
+    <div class="industry-card">
+      <div class="industry-crowd-tag c">老客户 · Loyal</div>
+      <div id="ind-c"></div>
+    </div>
+  </div>
+
+  <!-- 行业稳定性对比：教育/科技/文化传媒 -->
+  <div class="card" style="margin-bottom:28px">
+    <div class="card-title">Core Industries Stability Analysis — 核心行业跨人群稳定性</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+
+      <!-- 教育培训 -->
+      <div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:16px 18px;border:1px solid rgba(100,255,218,0.1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;">📚 教育培训</div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">新用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:24.7%;height:100%;background:var(--crowd-a);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-a)">24.7%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">消费用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:23.0%;height:100%;background:var(--crowd-b);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-b)">23.0%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">老客户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:24.1%;height:100%;background:var(--crowd-c);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-c)">24.1%</span>
+        </div>
+        <div style="font-size:10px;color:var(--accent);padding:4px 8px;background:rgba(100,255,218,0.06);border-radius:3px">稳定性极高 · 方差&lt;1pp</div>
+      </div>
+
+      <!-- 科技行业 -->
+      <div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:16px 18px;border:1px solid rgba(246,201,14,0.1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--accent2);text-transform:uppercase;margin-bottom:10px;">💻 科技行业</div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">新用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:19.8%;height:100%;background:var(--crowd-a);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-a)">19.8%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">消费用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:11.1%;height:100%;background:var(--crowd-b);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-b)">11.1%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">老客户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:11.7%;height:100%;background:var(--crowd-c);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-c)">11.7%</span>
+        </div>
+        <div style="font-size:10px;color:var(--accent2);padding:4px 8px;background:rgba(246,201,14,0.06);border-radius:3px">新用户占比高 · 复购转化中等</div>
+      </div>
+
+      <!-- 传统制造业 -->
+      <div style="background:rgba(255,255,255,0.03);border-radius:6px;padding:16px 18px;border:1px solid rgba(255,107,107,0.1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--accent3);text-transform:uppercase;margin-bottom:10px;">🏭 传统制造业</div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">新用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:5.2%;height:100%;background:var(--crowd-a);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-a)">5.2%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">消费用户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:18.9%;height:100%;background:var(--crowd-b);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-b)">18.9%</span>
+        </div>
+        <div style="font-size:11px;color:var(--slate);margin-bottom:6px;">老客户</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden"><div style="width:16.2%;height:100%;background:var(--crowd-c);border-radius:4px"></div></div>
+          <span style="font-size:12px;font-weight:700;color:var(--crowd-c)">16.2%</span>
+        </div>
+        <div style="font-size:10px;color:var(--accent3);padding:4px 8px;background:rgba(255,107,107,0.06);border-radius:3px">★ 复购爆发增长 +13.7pp</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ④ 关键洞察 -->
+  <div class="section-label">
+    <span class="section-num">04 · Key Insights</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="section-title">投资视角核心洞察</div>
+  <div class="section-desc">基于职业维度的结构性特征，识别增长机会与风险敞口</div>
+
+  <div class="insight-grid">
+    <div class="insight-card highlight">
+      <div class="insight-icon">🎯</div>
+      <div class="insight-head">白领首单渗透率高，但留存存在系统性下滑</div>
+      <div class="insight-body">
+        白领在新用户中占比<strong>46.7%</strong>，但消费用户中降至<strong>36.8%</strong>（-9.9pp），
+        在老客户中回升至<strong>40.5%</strong>（+3.7pp vs 消费用户）。
+        这一"V型回归"表明白领一次单后流失严重，但二次留存后忠诚度较强，
+        需重点优化<em>首单→二单</em>的转化漏斗。
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">📈</div>
+      <div class="insight-head">蓝领是密室消费"破圈"的核心增量人群</div>
+      <div class="insight-body">
+        蓝领在新用户中仅占<strong>14.8%</strong>，但在消费用户和老客户中均扩张至<strong>约25%</strong>（+10pp以上），
+        且<em>传统制造业</em>从业者从新用户5.2%飙升至消费用户18.9%（+13.7pp）。
+        蓝领的高复购率揭示密室已不仅是都市白领的专属娱乐，<u>下沉渗透战略</u>存在明确的数据支撑。
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">🎓</div>
+      <div class="insight-head">教育培训从业者构成最稳定的用户基石</div>
+      <div class="insight-body">
+        教育培训行业在三类人群中占比分别为<strong>24.7% / 23.0% / 24.1%</strong>，
+        波动不足<em>2pp</em>，是密室消费群体中稳定性最强的职业群。
+        该群体通常具备较强的<em>场景构建能力</em>和社交传播意愿，
+        建议将其定位为<strong>口碑核心节点</strong>优先维系。
+      </div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">⚡</div>
+      <div class="insight-head">学生人群是高势能但低留存的"脉冲型"客群</div>
+      <div class="insight-body">
+        学生在新用户中占<strong>34.9%</strong>，但在老客户中降至<strong>26.4%</strong>（-8.5pp vs 新用户），
+        是职业类别中留存衰减最大的群体。
+        学生消费具有明显的<em>社交跟随属性</em>（结伴出行、节假日集中），
+        建议设计<u>学生专属组队券</u>，以群体激活机制提升二次转化。
+      </div>
+    </div>
+  </div>
+
+  <!-- 结论 -->
+  <div class="conclusion-box">
+    <div class="conclusion-title">Investment Thesis — 基于职业维度的运营决策框架</div>
+    <ul class="conclusion-list">
+      <li><strong style="color:var(--accent)">获客层（新用户）：</strong>以白领（46.7%）和学生（34.9%）为核心拉新靶向，其高密室偏好（94.9%）与首单驱动力强，产品策略侧重低门槛体验券与社交裂变设计；重点城市定向科技/文化传媒行业高密度职场场景。</li>
+      <li><strong style="color:var(--accent2)">促活层（轻度消费）：</strong>重点挖掘蓝领（+11.7pp复购扩张）和传统制造业（+13.7pp）从业者，这是当前最具增量弹性的职业群，建议以"团体订单优惠"形成规模触达，该群体对价格敏感度相对较高。</li>
+      <li><strong style="color:var(--accent3)">留存层（老客户）：</strong>老客户中白领回归40.5%+自由职业8.2%，这部分具有高消费力（C1占9.4%），建议针对教育培训/科技/文化传媒三大稳定行业设计会员权益体系，构建品牌黏性护城河。</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  <div><strong>密室行业职业维度深度分析</strong> · 内部研究报告 · 仅供决策参考</div>
+  <div>数据来源：美团 UA Persona 平台 · 全景空间标签 #27179 #27890 · 分析日期：2026-05-11</div>
+</div>
+
+<script>
+// ── 行业数据 ──
+const industries = {
+  a: [
+    {name:'教育培训',pct:24.7,badge:'top'},
+    {name:'科技行业',pct:19.8,badge:'top'},
+    {name:'文化传媒',pct:12.2},
+    {name:'交通物流',pct:9.2},
+    {name:'公务员/事业单位',pct:6.1},
+    {name:'医护',pct:5.7},
+    {name:'传统制造业',pct:5.2},
+    {name:'金融',pct:4.7},
+    {name:'建筑房产',pct:3.7},
+    {name:'服务业',pct:3.1},
+  ],
+  b: [
+    {name:'教育培训',pct:23.0,badge:'top'},
+    {name:'传统制造业',pct:18.9,badge:'rise'},
+    {name:'建筑房产',pct:11.9,badge:'rise'},
+    {name:'科技行业',pct:11.1},
+    {name:'文化传媒',pct:9.3},
+    {name:'公务员/事业单位',pct:5.6},
+    {name:'交通物流',pct:5.0},
+    {name:'服务业',pct:4.1},
+    {name:'金融',pct:3.9},
+    {name:'医护',pct:3.6},
+  ],
+  c: [
+    {name:'教育培训',pct:24.1,badge:'top'},
+    {name:'传统制造业',pct:16.2,badge:'rise'},
+    {name:'科技行业',pct:11.7},
+    {name:'建筑房产',pct:10.6},
+    {name:'文化传媒',pct:10.2},
+    {name:'公务员/事业单位',pct:5.8},
+    {name:'交通物流',pct:5.2},
+    {name:'金融',pct:4.5},
+    {name:'服务业',pct:4.1},
+    {name:'医护',pct:3.9},
+  ]
+};
+
+const colors = {a:'#64FFDA', b:'#F6C90E', c:'#FF6B6B'};
+const maxPct = {a:24.7, b:23.0, c:24.1};
+
+['a','b','c'].forEach(key => {
+  const container = document.getElementById('ind-' + key);
+  const color = colors[key];
+  const html = industries[key].map((item, i) => {
+    const barWidth = (item.pct / 28 * 100).toFixed(1);
+    const badge = item.badge === 'top'
+      ? `<span class="industry-badge top">核心</span>`
+      : item.badge === 'rise'
+      ? `<span class="industry-badge rise">↑跃升</span>`
+      : '';
+    return `
+      <div class="industry-item">
+        <div class="industry-rank">${i+1}</div>
+        <div class="industry-name">${item.name}</div>
+        <div class="industry-bar-bg">
+          <div class="industry-bar-fill" style="width:${barWidth}%;background:${color};opacity:0.75"></div>
+        </div>
+        <div class="industry-pct ${key}">${item.pct}%</div>
+        ${badge}
+      </div>`;
+  }).join('');
+  container.innerHTML = html;
+});
+</script>
+
+</body>
+</html>
+
